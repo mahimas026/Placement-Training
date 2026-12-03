@@ -1,0 +1,61 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f4f0;
+  color: black;
+}
+
+/* Main Container */
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Heading */
+h1 {
+  color: #14532d;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #15803d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #166534;
+}
+
+/* Score Details */
+h2 {
+  margin: 15px;
+  color: black;
+}
+
+/* Total Score */
+h1:last-of-type {
+  color: #2563eb;
+}
+
+/* Reset Button */
+button:last-child {
+  background-color: #dc2626;
+}
+
+button:last-child:hover {
+  background-color: #991b1b;
+}
