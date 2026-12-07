@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import dns from 'node:dns';
+import { pathToFileURL } from 'node:url';
+import taskRoutes from "./routes/taskRoutes.js";
 
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -26,12 +28,15 @@ mongoose.set('sanitizeFilter', true);
 // Routes
 app.use('/api/users', authRoutes);
 app.use('/api/users', userRoutes);
-
+app.use("/api/tasks", taskRoutes);
 app.get('/', (req, res) => {
     res.send('Backend API is running!');
 });
 
-// MongoDB Connection
+// Export app for Jest and Supertest
+export default app;
+
+// Connect MongoDB and start server
 const startServer = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
@@ -48,4 +53,8 @@ const startServer = async () => {
     }
 };
 
-startServer();
+// Start server only when running server.js directly
+if (process.argv[1] &&
+    import.meta.url === pathToFileURL(process.argv[1]).href) {
+    startServer();
+}
