@@ -37,8 +37,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Jest tests
-        run: npm test -- --runInBand
+      - name: Create test environment
         env:
           MONGO_URI: ${{ secrets.MONGO_URI }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          printf 'MONGO_URI=%s\n' "$MONGO_URI" > .env
+          printf 'JWT_SECRET=%s\n' "$JWT_SECRET" >> .env
+
+      - name: Run Jest tests
+        run: npm test -- --runInBand
