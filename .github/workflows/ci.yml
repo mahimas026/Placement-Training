@@ -45,5 +45,13 @@ jobs:
           printf 'MONGO_URI=%s\n' "$MONGO_URI" > .env
           printf 'JWT_SECRET=%s\n' "$JWT_SECRET" >> .env
 
+      - name: Verify test environment
+        run: |
+          node --env-file=.env -e "
+            const uri = process.env.MONGO_URI || '';
+            console.log('MONGO_URI exists:', uri.length > 0);
+            console.log('URI format valid:', uri.startsWith('mongodb+srv://') || uri.startsWith('mongodb://'));
+          "
+
       - name: Run Jest tests
         run: npm test -- --runInBand
